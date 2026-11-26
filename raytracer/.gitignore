@@ -1,0 +1,9 @@
+build/
+build-*/
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.png
+!renders/*.png
+!docs/**/*.png

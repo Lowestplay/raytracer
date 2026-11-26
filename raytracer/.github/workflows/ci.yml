@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake --preset default
+      - name: Build
+        run: cmake --build --preset default
+      - name: Test
+        run: ctest --preset default
+      - name: Render
+        shell: bash
+        run: |
+          if [ -f build/Release/raytracer.exe ]; then build/Release/raytracer.exe render.png; else build/raytracer render.png; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ matrix.os }}
+          path: render.png
