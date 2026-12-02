@@ -1,70 +1,70 @@
 # Raytracer
 
-A physically based path tracer written from scratch in C++17, with no dependencies beyond a PNG writer.
-Each feature is backed by the maths it implements and by a measurement.
+Un path tracer physiquement réaliste, écrit de zéro en C++17, sans autre dépendance qu'une bibliothèque d'écriture PNG.
+Chaque fonctionnalité s'appuie sur les maths qu'elle implémente et sur une mesure.
 
-<!-- Replace with your best render once you have one -->
-![Latest render](renders/latest.png)
+<!-- Remplace par ton plus beau rendu dès que tu en as un -->
+![Dernier rendu](renders/latest.png)
 
-## Build and run
+## Compiler et lancer
 
-Requirements: a C++17 compiler (MSVC 2022, GCC 11+ or Clang 14+), CMake 3.20+ and Git.
+Prérequis : un compilateur C++17 (MSVC 2022, GCC 11+ ou Clang 14+), CMake 3.20+ et Git.
 
 ```bash
-cmake --preset default        # configure (downloads stb and doctest)
+cmake --preset default        # configuration (télécharge stb et doctest)
 cmake --build --preset default
-ctest --preset default        # run the unit tests
+ctest --preset default        # lance les tests unitaires
 ```
 
-Then run the renderer (the output file name is optional):
+Puis lance le moteur de rendu (le nom du fichier de sortie est facultatif) :
 
 ```bash
 build/Release/raytracer.exe render.png   # Windows (MSVC)
 build/raytracer render.png               # Linux / macOS
 ```
 
-In VS Code, open the folder, accept the recommended extensions (C/C++, CMake Tools), pick the `Release` preset, then use **Build** and **Run** in the status bar.
+Dans VS Code, ouvre le dossier, accepte les extensions recommandées (C/C++, CMake Tools), choisis le preset `Release`, puis utilise **Build** et **Run** dans la barre d'état.
 
-## Roadmap
+## Feuille de route
 
-- [x] One ray per pixel from a pinhole camera, PNG output
-- [ ] Ray-sphere, ray-plane and ray-triangle intersections
-- [ ] Materials: diffuse (Lambertian), metal, glass (reflection and refraction)
-- [ ] Path tracing: global illumination by Monte Carlo sampling, anti-aliasing
-- [ ] Load `.obj` meshes and accelerate them with a bounding volume hierarchy (BVH)
-- [ ] Multithreaded rendering
+- [x] Un rayon par pixel depuis une caméra sténopé, sortie PNG
+- [ ] Intersections rayon-sphère, rayon-plan et rayon-triangle
+- [ ] Matériaux : diffus (lambertien), métal, verre (réflexion et réfraction)
+- [ ] Path tracing : éclairage global par échantillonnage de Monte-Carlo, anticrénelage
+- [ ] Chargement de maillages `.obj` et accélération par une hiérarchie de volumes englobants (BVH)
+- [ ] Rendu multithread
 
-## The maths behind it
+## Les maths derrière le code
 
-<!-- Write each section yourself as you implement it: derive the formula, then link to the code. -->
+<!-- Rédige chaque section toi-même au fur et à mesure : démontre la formule, puis renvoie vers le code. -->
 
-### Rays and the camera
-A ray is the half-line P(t) = O + t·d, t ≥ 0. Each pixel (i, j) maps to a point on a viewport placed at distance 1 in front of the camera; the ray goes from the camera centre through that point.
+### Rayons et caméra
+Un rayon est la demi-droite P(t) = O + t·d, avec t ≥ 0. Chaque pixel (i, j) correspond à un point d'un écran virtuel placé à une distance 1 devant la caméra ; le rayon part du centre de la caméra et passe par ce point.
 
-### Ray-sphere intersection
-_To write: substitute P(t) into |P − C|² = r², solve the quadratic in t, discuss the sign of the discriminant._
+### Intersection rayon-sphère
+_À rédiger : remplacer P(t) dans |P − C|² = r², résoudre l'équation du second degré en t, discuter le signe du discriminant._
 
-### Reflection and refraction
-_To write: mirror reflection r = d − 2(d·n)n, Snell-Descartes law, Schlick's approximation._
+### Réflexion et réfraction
+_À rédiger : réflexion miroir r = d − 2(d·n)n, loi de Snell-Descartes, approximation de Schlick._
 
-### Monte Carlo integration
-_To write: why averaging N random samples converges, and why noise decreases as 1/√N._
+### Intégration de Monte-Carlo
+_À rédiger : pourquoi la moyenne de N échantillons aléatoires converge, et pourquoi le bruit décroît en 1/√N._
 
-### Bounding volume hierarchy
-_To write: how the tree is built, ray-box test (slab method), why cost goes from O(n) to about O(log n)._
+### Hiérarchie de volumes englobants
+_À rédiger : construction de l'arbre, test rayon-boîte (méthode des slabs), pourquoi le coût passe de O(n) à environ O(log n)._
 
-## Benchmarks
+## Mesures de performance
 
-<!-- Measure on the same scene each time; note your CPU. -->
+<!-- Mesure toujours sur la même scène ; note ton processeur. -->
 
-| Scene | Triangles | Samples/pixel | Naive | BVH | BVH + threads |
+| Scène | Triangles | Échantillons/pixel | Naïf | BVH | BVH + threads |
 | --- | --- | --- | --- | --- | --- |
-| _to fill_ | | | | | |
+| _à remplir_ | | | | | |
 
-## What I learned and current limits
+## Ce que j'ai appris et limites actuelles
 
-_To write at the end: what was hard, what you would do differently, what is still missing._
+_À rédiger à la fin : ce qui a été difficile, ce que tu ferais autrement, ce qui manque encore._
 
-## License
+## Licence
 
-MIT, see [LICENSE](LICENSE).
+MIT, voir [LICENSE](LICENSE).
