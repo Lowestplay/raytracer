@@ -48,6 +48,6 @@ target_link_libraries(raytracer PRIVATE rt_core project_warnings)
 
 # --- Tests --------------------------------------------------------------------
 enable_testing()
-add_executable(rt_tests tests/test_main.cpp tests/test_vec3.cpp tests/test_ray.cpp)
+add_executable(rt_tests tests/test_main.cpp tests/test_vec3.cpp tests/test_ray.cpp tests/test_sphere.cpp)
 target_link_libraries(rt_tests PRIVATE rt_core doctest::doctest project_warnings)
 add_test(NAME rt_tests COMMAND rt_tests)
