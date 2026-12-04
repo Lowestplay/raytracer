@@ -23,6 +23,7 @@ const Color& Image::pixel(int x, int y) const {
 }
 
 namespace {
+// Convertit une composante de [0, 1] en octet [0, 255] (les valeurs hors limites sont bornées).
 std::uint8_t to_byte(double component) {
     const double clamped = std::clamp(component, 0.0, 0.999);
     return static_cast<std::uint8_t>(256.0 * clamped);

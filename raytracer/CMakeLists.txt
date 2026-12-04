@@ -9,24 +9,30 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
 endif()
 
-# --- Dependencies (downloaded at configure time) -----------------------------
+# --- Dépendances (téléchargées à la configuration) ---------------------------
 include(FetchContent)
 
-# stb: single-header image writer (PNG output)
+# stb : écriture d'images en un seul fichier d'en-tête (sortie PNG)
 FetchContent_Declare(stb
   GIT_REPOSITORY https://github.com/nothings/stb.git
   GIT_TAG        6b5799bae8a1fe3792691ef4b72ae26434c3e799)
-FetchContent_MakeAvailable(stb)   # stb has no CMakeLists: this only downloads it
+FetchContent_MakeAvailable(stb)   # stb n'a pas de CMakeLists : on le télécharge seulement
 add_library(stb INTERFACE)
 target_include_directories(stb SYSTEM INTERFACE ${stb_SOURCE_DIR})
 
-# doctest: lightweight unit-test framework
+# doctest : bibliothèque légère de tests unitaires
 FetchContent_Declare(doctest
   GIT_REPOSITORY https://github.com/doctest/doctest.git
-  GIT_TAG        v2.4.12)
+  GIT_TAG        v2.4.12
+  # doctest tient en un en-tête : on le télécharge sans exécuter son CMakeLists.txt
+  # (son cmake_minimum_required(VERSION 3.5) déclenche un avertissement d'obsolescence).
+  SOURCE_SUBDIR  do-not-configure)
 FetchContent_MakeAvailable(doctest)
+add_library(doctest INTERFACE)
+add_library(doctest::doctest ALIAS doctest)
+target_include_directories(doctest SYSTEM INTERFACE ${doctest_SOURCE_DIR})
 
-# --- Warnings -----------------------------------------------------------------
+# --- Avertissements -----------------------------------------------------------
 add_library(project_warnings INTERFACE)
 if(MSVC)
   target_compile_options(project_warnings INTERFACE /W4 /permissive-)
@@ -34,7 +40,7 @@ else()
   target_compile_options(project_warnings INTERFACE -Wall -Wextra -Wpedantic)
 endif()
 
-# --- Core library (everything except main), shared by the app and the tests ---
+# --- Bibliothèque principale (tout sauf main), partagée par le programme et les tests
 add_library(rt_core STATIC src/image.cpp)
 target_include_directories(rt_core PUBLIC src)
 target_link_libraries(rt_core PUBLIC stb PRIVATE project_warnings)
@@ -42,7 +48,7 @@ if(MSVC)
   target_compile_definitions(rt_core PRIVATE _CRT_SECURE_NO_WARNINGS)
 endif()
 
-# --- Executable ---------------------------------------------------------------
+# --- Exécutable -------------------------------------------------------------
 add_executable(raytracer src/main.cpp)
 target_link_libraries(raytracer PRIVATE rt_core project_warnings)
 

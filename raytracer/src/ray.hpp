@@ -2,7 +2,7 @@
 
 #include "vec3.hpp"
 
-// A ray is the half-line P(t) = origin + t * direction, for t >= 0.
+// Un rayon est la demi-droite P(t) = origine + t * direction, pour t >= 0.
 class Ray {
 public:
     Ray() = default;
